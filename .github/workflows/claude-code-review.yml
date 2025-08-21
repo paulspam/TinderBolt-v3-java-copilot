@@ -1,0 +1,19 @@
+name: Claude Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: anthropics/claude-code-action@v0   # or v0.0.54
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
